@@ -8,6 +8,8 @@ The prototype is developed for the NVIDIA Jetson Nano 4 GB A02 and includes an A
 
 This repository describes the project and its progress. It does not contain source code, firmware, or installable images.
 
+See the [changelog](CHANGELOG.md) for notable version changes and verification results.
+
 ## The project
 
 The Nano uses its existing NVIDIA boot chain. After U-Boot, it runs the Home Hub kernel, written in C and ARM64 assembly and incorporating Zig cryptographic primitives. The running system does not use Ubuntu, a system C library, or external services.
