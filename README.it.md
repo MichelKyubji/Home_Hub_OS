@@ -16,6 +16,17 @@ Il Nano utilizza la catena di avvio NVIDIA già presente. Dopo U-Boot viene eseg
 
 Il lavoro esplora alcuni componenti di base di un sistema operativo: gestione della memoria, interrupt, attività periodiche, video, tastiera USB, rete Ethernet e diagnostica hardware. Sono in corso anche prove sull'accesso alla GPU GM20B.
 
+## Stato del progetto
+
+| Area | Stato |
+|---|---|
+| Avvio e console | Kernel avviato sul Nano A02; console HDMI e tastiera fisica verificate. |
+| Rete e pannello locale | Ethernet, DHCP e pagina di stato verificati sul Nano nelle versioni indicate sotto. |
+| Sensori domestici | Ricezione e abbinamenti sperimentali; necessarie ulteriori verifiche sul dispositivo e della sicurezza. |
+| GPU | Diagnostica verificata in parte sul Nano; autenticazione e calcolo ancora da collaudare. |
+| Accesso remoto e invio a server | Obiettivi futuri; non disponibili come funzionalità complete. |
+| HomeKit e Google Home | Integrazioni previste da valutare; non ancora disponibili. |
+
 ## Cosa è stato osservato
 
 Le seguenti osservazioni provengono dalla documentazione di sviluppo del progetto e si riferiscono al dispositivo e alle versioni indicati:
@@ -31,15 +42,15 @@ Le seguenti osservazioni provengono dalla documentazione di sviluppo del progett
 
 Il pannello HTTP di prova non è autenticato ed è destinato a una rete locale fidata; non è pensato per essere esposto su Internet. Le funzionalità sperimentali di comunicazione e protezione richiedono ulteriori verifiche prima di un impiego pratico.
 
-## Prossimi passi
+## Roadmap
 
-- Sviluppare la raccolta e la gestione delle misure dei sensori domestici.
-- Progettare l'accesso remoto e l'invio dei dati a server esterni, con attenzione alla sicurezza e al controllo dei dati condivisi.
-- Valutare le integrazioni con HomeKit e Google Home, incluse le rispettive esigenze tecniche e di accesso.
-- Continuare il collaudo dell'avvio e del calcolo GPU sul Nano.
-- Migliorare la diagnostica e distinguere i risultati ottenuti sulla scheda da quelli delle simulazioni.
-- Proseguire la verifica delle funzionalità di rete e sicurezza.
-- Valutare separatamente le condizioni di distribuzione dei componenti di terze parti prima di rendere disponibili eventuali immagini installabili.
+Le tappe indicano la direzione del progetto; non rappresentano una promessa di disponibilità o un ordine vincolante.
+
+1. **Sensori domestici:** sviluppare e verificare la raccolta e la gestione delle misure sul Nano.
+2. **Sicurezza e dati:** verificare rete, abbinamenti e protezioni; definire il controllo sui dati condivisi.
+3. **Accesso remoto:** progettare la consultazione a distanza e l'invio dei dati a server esterni.
+4. **Integrazioni:** valutare HomeKit e Google Home, comprese le rispettive esigenze tecniche e di accesso.
+5. **Hardware e distribuzione:** continuare il collaudo GPU, migliorare la diagnostica e valutare le condizioni di distribuzione dei componenti di terze parti prima di offrire eventuali immagini installabili.
 
 ## Disponibilità
 
