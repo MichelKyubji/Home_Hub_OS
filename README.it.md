@@ -10,6 +10,16 @@ Questo repository presenta il progetto e il suo stato. Non contiene codice sorge
 
 Consulta il [changelog](CHANGELOG.it.md) per le modifiche significative delle versioni e i risultati delle verifiche.
 
+## Anteprima
+
+![Anteprima del pannello di stato Home Hub](images/dashboard-preview.png)
+
+*Pannello web con dati e indirizzo di rete simulati. L'immagine mostra un'anteprima, non una misurazione sul Nano.*
+
+![Anteprima della console HDMI Home Hub OS](images/console-preview.png)
+
+*Console HDMI generata in emulazione con dati simulati.*
+
 ## Il progetto
 
 Il Nano utilizza la catena di avvio NVIDIA già presente. Dopo U-Boot viene eseguito il kernel Home Hub, scritto in C e assembly ARM64, con primitive crittografiche Zig integrate. Il sistema non usa Ubuntu, una libreria C di sistema o servizi esterni durante l'esecuzione.

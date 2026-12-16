@@ -10,6 +10,16 @@ This repository describes the project and its progress. It does not contain sour
 
 See the [changelog](CHANGELOG.md) for notable version changes and verification results.
 
+## Preview
+
+![Home Hub status dashboard mobile preview in English](images/dashboard-preview-en.png)
+
+*Mobile dashboard preview in English, shown paused with simulated data and a simulated network address. This is not a measurement from the Nano.*
+
+![Home Hub OS HDMI console preview](images/console-preview.png)
+
+*HDMI console generated in emulation with simulated data.*
+
 ## The project
 
 The Nano uses its existing NVIDIA boot chain. After U-Boot, it runs the Home Hub kernel, written in C and ARM64 assembly and incorporating Zig cryptographic primitives. The running system does not use Ubuntu, a system C library, or external services.
