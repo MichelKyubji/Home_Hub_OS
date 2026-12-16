@@ -12,13 +12,13 @@ Consulta il [changelog](CHANGELOG.it.md) per le modifiche significative delle ve
 
 ## Anteprima
 
-![Anteprima del pannello di stato Home Hub](images/dashboard-preview.png)
-
-*Pannello web con dati e indirizzo di rete simulati. L'immagine mostra un'anteprima, non una misurazione sul Nano.*
-
 ![Anteprima della console HDMI Home Hub OS](images/console-preview.png)
 
 *Console HDMI generata in emulazione con dati simulati.*
+
+![Anteprima del pannello di stato Home Hub](images/dashboard-preview.png)
+
+*Pannello web con dati e indirizzo di rete simulati. L'immagine mostra un'anteprima, non una misurazione sul Nano.*
 
 ## Il progetto
 
@@ -32,8 +32,9 @@ Il lavoro esplora alcuni componenti di base di un sistema operativo: gestione de
 |---|---|
 | Avvio e console | Kernel avviato sul Nano A02; console HDMI e tastiera fisica verificate. |
 | Rete e pannello locale | Ethernet, DHCP e pagina di stato verificati sul Nano nelle versioni indicate sotto. |
+| Memoria CPU aggiuntiva | Pool opzionale da 64 MiB preparato nella 0.7.727 e verificato sul PC; attivazione sul Nano ancora da collaudare. |
 | Sensori domestici | Ricezione e abbinamenti sperimentali; necessarie ulteriori verifiche sul dispositivo e della sicurezza. |
-| GPU | Con la 0.7.725 è stato verificato sul Nano un primo calcolo Maxwell; la 0.7.726 prepara serie di lavori, ma una verifica sul PC ha rilevato problemi da correggere prima del collaudo sul dispositivo. |
+| GPU | Con la 0.7.725 è stato verificato sul Nano un primo calcolo Maxwell; le correzioni per le serie della 0.7.726 sono integrate e verificate sul PC, ma richiedono il collaudo sul Nano. |
 | Aggiornamenti dalla LAN | Passaggi A → B e B → A verificati sul Nano; il recupero dopo perdita di alimentazione non è stato collaudato. |
 | Accesso remoto e invio a server | Obiettivi futuri; non disponibili come funzionalità complete. |
 | HomeKit e Google Home | Integrazioni previste da valutare; non ancora disponibili. |
@@ -51,7 +52,8 @@ Le seguenti osservazioni provengono dalla documentazione di sviluppo del progett
 - La 0.7.723 è stata installata e avviata sul Nano. Nell'unico tentativo GPU, osservato due volte, l'autenticazione è riuscita ma il controllo PBDMA ha fermato l'invio; nessun calcolo è stato confermato. Sul PC sono passati 351 controlli della suite e 46 verifiche APP separate; il confronto NVIDIA dopo la prova fisica ha superato 37 controlli.
 - Con la 0.7.724 sul Nano, un tentativo GPU ha inviato il comando, mostrato un segnale di completamento nel campione finale e rilasciato il canale. Una discordanza tra le letture dell'indice ha fermato la verifica prima del confronto dei risultati: nessun calcolo è stato confermato. Sul PC sono passati 354 controlli della suite e 51 APP separati; il confronto NVIDIA finale ha superato 41 controlli.
 - Con la 0.7.725 è stato verificato sul Nano un primo lavoro Maxwell SM53: 128 marcatori e tutti i 16.384 pixel corrispondono al riferimento CPU; il canale è stato rilasciato. La prova riguarda un solo lavoro, non misura l'occupazione simultanea dei singoli core CUDA. Sul PC sono passati 357 controlli della suite, 56 APP separati e 42 controlli del confronto NVIDIA.
-- La 0.7.726 introduce serie di lavori GPU e una prova FP32: sul PC sono passati 371 controlli della suite e 61 verifiche APP separate. Una successiva verifica simulata ha però rilevato problemi nella gestione degli errori, nella conferma del rilascio e nella stima dei tempi. Una patch sperimentale separata li affronta nel modello, ma deve ancora essere integrata e verificata nell'immagine prima del collaudo sul Nano. Non è stata confermata l'occupazione simultanea dei 128 core CUDA.
+- La 0.7.726 introduce serie di lavori GPU e una prova FP32. Sul PC sono passati 377 controlli dell'immagine e 61 APP; le verifiche includono la gestione degli errori, il rilascio e la stima dei tempi. Riuso del canale, chiusura e misura FP32 restano da verificare sul Nano; l'occupazione simultanea dei 128 core non è confermata.
+- La 0.7.727 migliora l'inventario della RAM e prepara un pool CPU opzionale da 64 MiB, disattivato all'avvio. Sul PC sono passati 391 controlli, inclusi 14 sulla memoria; la mappa effettiva e l'attivazione devono ancora essere verificate sul Nano, la cui ultima versione collaudata resta la 0.7.725.
 
 ## Stato e limiti
 

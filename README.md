@@ -12,13 +12,13 @@ See the [changelog](CHANGELOG.md) for notable version changes and verification r
 
 ## Preview
 
-![Home Hub status dashboard mobile preview in English](images/dashboard-preview-en.png)
-
-*Mobile dashboard preview in English, shown paused with simulated data and a simulated network address. This is not a measurement from the Nano.*
-
 ![Home Hub OS HDMI console preview](images/console-preview.png)
 
 *HDMI console generated in emulation with simulated data.*
+
+![Home Hub status dashboard mobile preview in English](images/dashboard-preview-en.png)
+
+*Mobile dashboard preview in English, shown paused with simulated data and a simulated network address. This is not a measurement from the Nano.*
 
 ## The project
 
@@ -32,8 +32,9 @@ The work explores operating system building blocks including memory management, 
 |---|---|
 | Boot and console | Kernel booted on the Nano A02; HDMI console and physical keyboard verified. |
 | Network and local dashboard | Ethernet, DHCP, and status page verified on the Nano in the versions noted below. |
+| Additional CPU memory | Optional 64 MiB pool prepared in 0.7.727 and tested on the PC; activation on the Nano still needs testing. |
 | Home sensors | Experimental reception and pairing; further device and security testing is needed. |
-| GPU | With 0.7.725, a first Maxwell computation was verified on the Nano; PC review identified issues to address in 0.7.726 before device testing of job series. |
+| GPU | With 0.7.725, a first Maxwell computation was verified on the Nano; fixes for 0.7.726 job series are integrated and tested on the PC but still require Nano testing. |
 | LAN updates | A → B and B → A transitions verified on the Nano; recovery from power loss has not been tested. |
 | Remote access and data delivery | Future goals; not available as complete features. |
 | HomeKit and Google Home | Proposed integrations to assess; not yet available. |
@@ -51,7 +52,8 @@ The following observations come from the project's development documentation and
 - Version 0.7.723 was installed and booted on the Nano. In one GPU attempt, observed twice, authentication succeeded but the PBDMA check stopped submission; no computation was confirmed. On the PC, 351 suite checks and 46 separate APP checks passed; the NVIDIA comparison passed 37 checks after the hardware test.
 - With 0.7.724 on the Nano, one GPU attempt submitted the command, showed a completion signal in the final sample, and released the channel. A disagreement between index readings stopped verification before the result comparison: no computation was confirmed. On the PC, 354 suite checks and 51 separate APP checks passed; the final NVIDIA comparison passed 41 checks.
 - With 0.7.725, a first Maxwell SM53 job was verified on the Nano: all 128 markers and 16,384 pixels matched the CPU reference, and the channel was released. The test covers one job and does not measure simultaneous occupancy of individual CUDA cores. On the PC, 357 suite checks, 56 separate APP checks, and 42 NVIDIA comparison checks passed.
-- Version 0.7.726 introduces GPU job series and an FP32 test: 371 suite checks and 61 separate APP checks passed on the PC. A later simulated review identified issues in error handling, release reporting, and timing estimates. A separate experimental patch addresses them in the model but still needs integration and image verification before Nano testing. Simultaneous occupancy of all 128 CUDA cores has not been confirmed.
+- Version 0.7.726 introduces GPU job series and an FP32 test. On the PC, 377 image checks and 61 APP checks passed; verification includes error handling, release, and timing estimates. Channel reuse, release, and FP32 timing still require Nano testing; simultaneous occupancy of all 128 cores has not been confirmed.
+- Version 0.7.727 improves RAM inventory and prepares an optional 64 MiB CPU pool, disabled at boot. On the PC, 391 checks passed, including 14 memory checks; the actual memory map and activation still require verification on the Nano, whose last tested version remains 0.7.725.
 
 ## Status and limitations
 
