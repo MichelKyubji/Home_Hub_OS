@@ -23,7 +23,8 @@ The work explores operating system building blocks including memory management, 
 | Boot and console | Kernel booted on the Nano A02; HDMI console and physical keyboard verified. |
 | Network and local dashboard | Ethernet, DHCP, and status page verified on the Nano in the versions noted below. |
 | Home sensors | Experimental reception and pairing; further device and security testing is needed. |
-| GPU | Diagnostics partly verified on the Nano; authentication and computation still require testing. |
+| GPU | With 0.7.725, a first Maxwell computation was verified on the Nano; PC review identified issues to address in 0.7.726 before device testing of job series. |
+| LAN updates | A → B and B → A transitions verified on the Nano; recovery from power loss has not been tested. |
 | Remote access and data delivery | Future goals; not available as complete features. |
 | HomeKit and Google Home | Proposed integrations to assess; not yet available. |
 
@@ -34,7 +35,13 @@ The following observations come from the project's development documentation and
 - The kernel booted on the Jetson Nano A02 and displayed the Home Hub screen and a successful small RAM test. This test does not check all of the board's memory.
 - In tests of versions 0.7.709 and 0.7.710, the Nano provided status information over Ethernet and through a local web page. The dashboard is read-only and is enabled from the console.
 - In version 0.7.712, diagnostics detected GPU accessibility and reported information about its state. Detecting the device does not demonstrate successful GPU computation.
-- Version 0.7.717 was prepared and tested on a PC: the project suite reports 310 passing checks, including simulated GPU startup tests. At the time documented, GPU authentication and the first SM 5.3 computation still required testing on the Nano; version 0.7.715 was installed on the device.
+- LAN updates succeeded on the Nano from 0.7.718 to 0.7.719 in copy B, and from 0.7.719 to 0.7.720 in copy A. Recovery after power loss has not been verified.
+- With 0.7.721, the Nano completed a third LAN update, from A to B. The GPU passed ACR authentication, but the job did not show completion before timeout; channel release did not confirm an idle state. No Maxwell computation was verified. After the hardware test, the PC suite passed 340 checks, including 42 simulated GPU startup checks; an extended NVIDIA comparison identified differences still to be investigated on the Nano.
+- Version 0.7.722 was installed on the Nano over the LAN. In the single GPU test, observed twice, ACR succeeded but the driver stopped before submitting the job; computation and channel release were not verified in that test. After the test, with the image unchanged, the PC suite passed 349 checks, including 51 simulated channel checks, and the extended comparison passed 35 separate checks.
+- Version 0.7.723 was installed and booted on the Nano. In one GPU attempt, observed twice, authentication succeeded but the PBDMA check stopped submission; no computation was confirmed. On the PC, 351 suite checks and 46 separate APP checks passed; the NVIDIA comparison passed 37 checks after the hardware test.
+- With 0.7.724 on the Nano, one GPU attempt submitted the command, showed a completion signal in the final sample, and released the channel. A disagreement between index readings stopped verification before the result comparison: no computation was confirmed. On the PC, 354 suite checks and 51 separate APP checks passed; the final NVIDIA comparison passed 41 checks.
+- With 0.7.725, a first Maxwell SM53 job was verified on the Nano: all 128 markers and 16,384 pixels matched the CPU reference, and the channel was released. The test covers one job and does not measure simultaneous occupancy of individual CUDA cores. On the PC, 357 suite checks, 56 separate APP checks, and 42 NVIDIA comparison checks passed.
+- Version 0.7.726 introduces GPU job series and an FP32 test: 371 suite checks and 61 separate APP checks passed on the PC. A later simulated review identified issues in error handling, release reporting, and timing estimates. A separate experimental patch addresses them in the model but still needs integration and image verification before Nano testing. Simultaneous occupancy of all 128 CUDA cores has not been confirmed.
 
 ## Status and limitations
 

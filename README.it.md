@@ -23,7 +23,8 @@ Il lavoro esplora alcuni componenti di base di un sistema operativo: gestione de
 | Avvio e console | Kernel avviato sul Nano A02; console HDMI e tastiera fisica verificate. |
 | Rete e pannello locale | Ethernet, DHCP e pagina di stato verificati sul Nano nelle versioni indicate sotto. |
 | Sensori domestici | Ricezione e abbinamenti sperimentali; necessarie ulteriori verifiche sul dispositivo e della sicurezza. |
-| GPU | Diagnostica verificata in parte sul Nano; autenticazione e calcolo ancora da collaudare. |
+| GPU | Con la 0.7.725 è stato verificato sul Nano un primo calcolo Maxwell; la 0.7.726 prepara serie di lavori, ma una verifica sul PC ha rilevato problemi da correggere prima del collaudo sul dispositivo. |
+| Aggiornamenti dalla LAN | Passaggi A → B e B → A verificati sul Nano; il recupero dopo perdita di alimentazione non è stato collaudato. |
 | Accesso remoto e invio a server | Obiettivi futuri; non disponibili come funzionalità complete. |
 | HomeKit e Google Home | Integrazioni previste da valutare; non ancora disponibili. |
 
@@ -34,7 +35,13 @@ Le seguenti osservazioni provengono dalla documentazione di sviluppo del progett
 - Il kernel si è avviato sul Jetson Nano A02 mostrando la schermata Home Hub e il risultato positivo di una piccola prova sulla RAM. Questo controllo non verifica tutta la memoria della scheda.
 - Nelle prove delle versioni 0.7.709 e 0.7.710, il Nano ha fornito informazioni di stato tramite Ethernet e una pagina web locale. Il pannello è di sola lettura e viene attivato dalla console.
 - Nella versione 0.7.712, la diagnostica ha rilevato l'accessibilità della GPU e informazioni sul suo stato. Il riconoscimento del dispositivo non equivale alla riuscita di un calcolo sulla GPU.
-- La versione 0.7.717 è stata preparata e verificata sul PC: la suite del progetto riporta 310 controlli superati, comprese prove simulate dell'avvio GPU. Al momento della documentazione, l'autenticazione GPU e il primo calcolo SM 5.3 richiedono ancora una verifica sul Nano; sul dispositivo era presente la versione 0.7.715.
+- Sul Nano sono riusciti gli aggiornamenti via LAN dalla 0.7.718 alla 0.7.719 nella copia B e dalla 0.7.719 alla 0.7.720 nella copia A. Il recupero dopo un'interruzione di alimentazione non è stato verificato.
+- Con la 0.7.721 il Nano ha completato un terzo aggiornamento dalla LAN, da A a B. La GPU ha superato l'autenticazione ACR, ma il lavoro non ha mostrato completamento entro la scadenza; il rilascio del canale non ha confermato lo stato inattivo. Nessun calcolo Maxwell è stato verificato. Dopo il collaudo, la suite sul PC ha superato 340 controlli, inclusi 42 di avvio GPU simulato; il confronto esteso con NVIDIA ha individuato differenze ancora da verificare sul Nano.
+- La 0.7.722 è stata installata sul Nano via LAN. Nell'unica prova GPU, osservata due volte, ACR è riuscita ma il driver si è arrestato prima dell'invio del lavoro; il calcolo e il rilascio del canale non erano stati verificati in quella prova. Dopo il collaudo, a immagine invariata, la suite sul PC ha superato 349 controlli, inclusi 51 sul canale simulato, e il confronto esteso ne ha superati 35 separatamente.
+- La 0.7.723 è stata installata e avviata sul Nano. Nell'unico tentativo GPU, osservato due volte, l'autenticazione è riuscita ma il controllo PBDMA ha fermato l'invio; nessun calcolo è stato confermato. Sul PC sono passati 351 controlli della suite e 46 verifiche APP separate; il confronto NVIDIA dopo la prova fisica ha superato 37 controlli.
+- Con la 0.7.724 sul Nano, un tentativo GPU ha inviato il comando, mostrato un segnale di completamento nel campione finale e rilasciato il canale. Una discordanza tra le letture dell'indice ha fermato la verifica prima del confronto dei risultati: nessun calcolo è stato confermato. Sul PC sono passati 354 controlli della suite e 51 APP separati; il confronto NVIDIA finale ha superato 41 controlli.
+- Con la 0.7.725 è stato verificato sul Nano un primo lavoro Maxwell SM53: 128 marcatori e tutti i 16.384 pixel corrispondono al riferimento CPU; il canale è stato rilasciato. La prova riguarda un solo lavoro, non misura l'occupazione simultanea dei singoli core CUDA. Sul PC sono passati 357 controlli della suite, 56 APP separati e 42 controlli del confronto NVIDIA.
+- La 0.7.726 introduce serie di lavori GPU e una prova FP32: sul PC sono passati 371 controlli della suite e 61 verifiche APP separate. Una successiva verifica simulata ha però rilevato problemi nella gestione degli errori, nella conferma del rilascio e nella stima dei tempi. Una patch sperimentale separata li affronta nel modello, ma deve ancora essere integrata e verificata nell'immagine prima del collaudo sul Nano. Non è stata confermata l'occupazione simultanea dei 128 core CUDA.
 
 ## Stato e limiti
 
