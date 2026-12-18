@@ -32,10 +32,11 @@ The work explores operating system building blocks including memory management, 
 |---|---|
 | Boot and console | Kernel booted on the Nano A02; HDMI console and physical keyboard verified. |
 | Network and local dashboard | Ethernet, DHCP, and status page verified on the Nano in the versions noted below. |
-| Additional CPU memory | Optional 64 MiB pool prepared in 0.7.727 and tested on the PC; activation on the Nano still needs testing. |
+| Additional CPU memory | With 0.7.730 the Nano completed six passes over the 64 MiB pool; a GPU check isolated the pool in 0.7.731. The 0.7.732 fix awaits Nano testing. |
 | Home sensors | Experimental reception and pairing; further device and security testing is needed. |
-| GPU | With 0.7.725, a first Maxwell computation was verified on the Nano; fixes for 0.7.726 job series are integrated and tested on the PC but still require Nano testing. |
+| GPU | With 0.7.730 the Nano verified 16 consecutive Maxwell jobs and channel release; individual core activity was not directly measured. |
 | LAN updates | A → B and B → A transitions verified on the Nano; recovery from power loss has not been tested. |
+| LAB test session | Two consecutive USB resumes were verified on the Nano with 0.7.744; fault cases remain tested on the PC. |
 | Remote access and data delivery | Future goals; not available as complete features. |
 | HomeKit and Google Home | Proposed integrations to assess; not yet available. |
 
@@ -52,8 +53,15 @@ The following observations come from the project's development documentation and
 - Version 0.7.723 was installed and booted on the Nano. In one GPU attempt, observed twice, authentication succeeded but the PBDMA check stopped submission; no computation was confirmed. On the PC, 351 suite checks and 46 separate APP checks passed; the NVIDIA comparison passed 37 checks after the hardware test.
 - With 0.7.724 on the Nano, one GPU attempt submitted the command, showed a completion signal in the final sample, and released the channel. A disagreement between index readings stopped verification before the result comparison: no computation was confirmed. On the PC, 354 suite checks and 51 separate APP checks passed; the final NVIDIA comparison passed 41 checks.
 - With 0.7.725, a first Maxwell SM53 job was verified on the Nano: all 128 markers and 16,384 pixels matched the CPU reference, and the channel was released. The test covers one job and does not measure simultaneous occupancy of individual CUDA cores. On the PC, 357 suite checks, 56 separate APP checks, and 42 NVIDIA comparison checks passed.
-- Version 0.7.726 introduces GPU job series and an FP32 test. On the PC, 377 image checks and 61 APP checks passed; verification includes error handling, release, and timing estimates. Channel reuse, release, and FP32 timing still require Nano testing; simultaneous occupancy of all 128 cores has not been confirmed.
-- Version 0.7.727 improves RAM inventory and prepares an optional 64 MiB CPU pool, disabled at boot. On the PC, 391 checks passed, including 14 memory checks; the actual memory map and activation still require verification on the Nano, whose last tested version remains 0.7.725.
+- Version 0.7.726 introduces GPU job series and an FP32 test. On the PC, 377 image checks and 61 APP checks passed; a later Nano test of the series is described under 0.7.730.
+- Version 0.7.729 activated the optional 64 MiB CPU pool on the Nano; it is disabled at each boot. The test sampled 64 points and exercised two pages; it did not verify every cell or every firmware reservation. On the PC, 401 suite checks and separate targeted checks passed.
+- On the Nano, 0.7.730 completed a combined session with six passes over 64 MiB and 16 verified Maxwell jobs. The test recorded samples of overlap with the GPU engine for every job. FP32 estimates depend on a model and do not directly measure individual cores. Earlier, 421 checks passed on the PC with ARM64 emulation and a simulated GPU.
+- Version 0.7.731 automatically activated additional memory on the Nano, but the GPU reservation check isolated the pool before ACR. Version 0.7.732 prepared a fix and a locally authorized LAB test session.
+- On the Nano, 0.7.742 detected the SuperSpeed drive and verified exFAT, but LAB USB stopped at the clock bus check. The physical cause is unidentified. Version 0.7.743 was installed in B: the clock check passed, and two consecutive LAB USB reboots produced authenticated reconnections with ticket consumption and slot confirmed. The hardware test covers the normal path; on the PC, 751 checks and 92 targeted scenarios passed, including simulated faults.
+
+The 0.7.743 startup profile measured 901 ms for the SuperSpeed hub on the Nano and reproduced dashboard clock jumps on the PC. Version 0.7.744 corrected wait and deadline handling.
+
+Version 0.7.744 is installed in A on the Nano. Two warm boots confirmed regular dashboard, keyboard and thermal services, with local LAB verification finishing at 4,655 and 4,706 ms. The PC passed 751 checks, 92 driver tests and 12 startup profiles. Cold boot, boot without a disk, optical HDMI timing and physical key-to-pixel latency remain to be measured.
 
 ## Status and limitations
 

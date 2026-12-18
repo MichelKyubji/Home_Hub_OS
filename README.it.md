@@ -32,10 +32,11 @@ Il lavoro esplora alcuni componenti di base di un sistema operativo: gestione de
 |---|---|
 | Avvio e console | Kernel avviato sul Nano A02; console HDMI e tastiera fisica verificate. |
 | Rete e pannello locale | Ethernet, DHCP e pagina di stato verificati sul Nano nelle versioni indicate sotto. |
-| Memoria CPU aggiuntiva | Pool opzionale da 64 MiB preparato nella 0.7.727 e verificato sul PC; attivazione sul Nano ancora da collaudare. |
+| Memoria CPU aggiuntiva | Con la 0.7.730 il Nano ha completato sei passate sul pool da 64 MiB; nella 0.7.731 un controllo GPU ha isolato il pool. La correzione 0.7.732 attende il collaudo sul Nano. |
 | Sensori domestici | Ricezione e abbinamenti sperimentali; necessarie ulteriori verifiche sul dispositivo e della sicurezza. |
-| GPU | Con la 0.7.725 è stato verificato sul Nano un primo calcolo Maxwell; le correzioni per le serie della 0.7.726 sono integrate e verificate sul PC, ma richiedono il collaudo sul Nano. |
+| GPU | Con la 0.7.730 il Nano ha verificato 16 lavori Maxwell consecutivi e il rilascio del canale; nessuna misura diretta dell'attività dei singoli core. |
 | Aggiornamenti dalla LAN | Passaggi A → B e B → A verificati sul Nano; il recupero dopo perdita di alimentazione non è stato collaudato. |
+| Sessione di prova LAB | Due riprese USB consecutive sono state verificate sul Nano con la 0.7.744; i casi di guasto restano verificati sul PC. |
 | Accesso remoto e invio a server | Obiettivi futuri; non disponibili come funzionalità complete. |
 | HomeKit e Google Home | Integrazioni previste da valutare; non ancora disponibili. |
 
@@ -52,8 +53,15 @@ Le seguenti osservazioni provengono dalla documentazione di sviluppo del progett
 - La 0.7.723 è stata installata e avviata sul Nano. Nell'unico tentativo GPU, osservato due volte, l'autenticazione è riuscita ma il controllo PBDMA ha fermato l'invio; nessun calcolo è stato confermato. Sul PC sono passati 351 controlli della suite e 46 verifiche APP separate; il confronto NVIDIA dopo la prova fisica ha superato 37 controlli.
 - Con la 0.7.724 sul Nano, un tentativo GPU ha inviato il comando, mostrato un segnale di completamento nel campione finale e rilasciato il canale. Una discordanza tra le letture dell'indice ha fermato la verifica prima del confronto dei risultati: nessun calcolo è stato confermato. Sul PC sono passati 354 controlli della suite e 51 APP separati; il confronto NVIDIA finale ha superato 41 controlli.
 - Con la 0.7.725 è stato verificato sul Nano un primo lavoro Maxwell SM53: 128 marcatori e tutti i 16.384 pixel corrispondono al riferimento CPU; il canale è stato rilasciato. La prova riguarda un solo lavoro, non misura l'occupazione simultanea dei singoli core CUDA. Sul PC sono passati 357 controlli della suite, 56 APP separati e 42 controlli del confronto NVIDIA.
-- La 0.7.726 introduce serie di lavori GPU e una prova FP32. Sul PC sono passati 377 controlli dell'immagine e 61 APP; le verifiche includono la gestione degli errori, il rilascio e la stima dei tempi. Riuso del canale, chiusura e misura FP32 restano da verificare sul Nano; l'occupazione simultanea dei 128 core non è confermata.
-- La 0.7.727 migliora l'inventario della RAM e prepara un pool CPU opzionale da 64 MiB, disattivato all'avvio. Sul PC sono passati 391 controlli, inclusi 14 sulla memoria; la mappa effettiva e l'attivazione devono ancora essere verificate sul Nano, la cui ultima versione collaudata resta la 0.7.725.
+- La 0.7.726 introduce serie di lavori GPU e una prova FP32. Sul PC sono passati 377 controlli dell'immagine e 61 APP; un successivo collaudo delle serie sul Nano è descritto nella 0.7.730.
+- La 0.7.729 ha attivato sul Nano il pool CPU opzionale da 64 MiB, disattivato a ogni avvio. Il collaudo ha campionato 64 punti e provato due pagine; non verifica ogni cella o ogni riserva del firmware. Sul PC sono passati 401 controlli della suite, oltre a prove mirate separate.
+- Sul Nano la 0.7.730 ha completato una sessione combinata con sei passate sui 64 MiB e 16 lavori Maxwell verificati. La prova ha rilevato campioni di sovrapposizione con il motore GPU per tutti i lavori. Le stime FP32 dipendono dal modello e non misurano direttamente i singoli core. Sul PC erano passati 421 controlli con ARM64 emulato e GPU simulata.
+- La 0.7.731 ha attivato automaticamente la memoria aggiuntiva sul Nano, ma il controllo della riserva GPU ha isolato il pool prima di ACR. La 0.7.732 ha preparato una correzione e la sessione LAB per prove autorizzate localmente.
+- Sul Nano la 0.7.742 ha riconosciuto la chiavetta SuperSpeed e verificato exFAT, ma LAB USB si è fermata al controllo del bus dell'orologio. La causa fisica non è identificata. La 0.7.743 è stata installata in B: il controllo dell'orologio è riuscito e due riavvii LAB USB consecutivi hanno prodotto riconnessioni autenticate, con consumo del passaggio e slot confermati. La prova fisica copre il percorso normale; sul PC sono passati 751 controlli e 92 scenari mirati, inclusi casi di guasto simulati.
+
+Il profilo della 0.7.743 aveva misurato 901 ms per l'hub SuperSpeed e riprodotto sul PC i salti dell'orologio sul pannello. La 0.7.744 ha corretto la gestione delle attese e delle scadenze.
+
+La 0.7.744 è installata in A sul Nano. Due avvii a caldo hanno confermato il servizio regolare del pannello, della tastiera e del controllo termico, con verifica locale LAB terminata a 4.655 e 4.706 ms. Sul PC sono passati 751 controlli, 92 prove dei driver e 12 profili di avvio. Restano da misurare l'avvio a freddo, l'avvio senza disco e la latenza fisica HDMI e dal tasto al pixel.
 
 ## Stato e limiti
 

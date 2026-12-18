@@ -8,13 +8,104 @@ This changelog records notable Home Hub OS versions. It is not a complete histor
 
 No changes have been announced here yet.
 
+## 0.7.744 · Dashboard continuity during startup
+
+- Startup fixes refresh network timestamps, cancel LAB resume when prerequisites fail, and yield during USB, PCIe, Ethernet and disk startup waits. Keyboard input is serviced during enumeration and xHCI events are consumed in order. Long operations yield while protecting resources and stopping on uncertain outcomes. Eight times are retained in RAM through `RAM INFO` and, when space permits, `STATUS`.
+- The PC passed 751 suite checks, 92 driver checks, 12 startup profiles with digits 0 through 4 in order, and three full-loop tests. LAB response limits, DMA isolation, reproducible images and NVIDIA references were verified. Preliminary checks led to separate DMA areas and a corrected disk-absent expectation.
+- On the Nano, 0.7.744 was installed and read back in A, retaining 0.7.743 in B. Two warm boots confirmed automatic LAB USB reconnections and verified handoff clearing. Maximum dashboard and thermal service intervals were 1,000 ms on both boots, with HID at 107 and 108 ms. Local verification finished at 4,655 and 4,706 ms from kernel origin. The additional 64 MiB were online without errors and the GPU remained in reset. These are software intervals.
+- Cold boot, boot without a disk, optical HDMI timing and key-to-pixel latency remain to be verified on the Nano. Faults were tested on the PC.
+
+## 0.7.743 · Clock diagnostics and controlled reboot
+
+- A read-only LAB check on the Nano in B measured 901 ms for the SuperSpeed hub phase. Individual frame timings were unavailable. The investigation involved no reboot or firmware change.
+- On the PC, nine ARM64 scenarios reproduced the 0 → 1 → 2 → 4 digit sequence at both resolutions. The model totals 3.353 s of explicit waits from the first second, including 750 ms for the second USB 2.0 scan and 1 s for the drive. Waits delay keyboard and thermal checks, and the loop reuses its entry timestamp. With slow reads the model reproduces an early TX timeout. During prolonged WARM, the pending LAB handoff remains in RAM until return and is cleared without opening a session.
+- The 92 previously documented driver checks and release-file verification passed. Static comparison with NVIDIA R32.7.1 covers 31 files and 68 ranges, including 18 files beyond the shutdown analysis. Deadline-based waits, refreshed timestamps, immediate cancellation of interrupted handoffs, and per-phase Nano measurements still need implementation and testing.
+
+- `USB RTC` and LAB's `rtcBus` field expose RAM diagnostics. The bus configuration is compared with that observed during PCIe startup and idle state is checked before accessing the clock. No clock adjustment or Internet service is enabled.
+- A comparison with NVIDIA Linux and U-Boot for Tegra210 led to integrated xHCI halt and reset verification before reboot. The kernel requires `HCHalted` without errors before `HCRST`, then verifies reset completion, cleared `CNR`, a halted controller, and zero `MaxSlotsEn`. If confirmation is missing it blocks reboot, reports `POWER OFF NANO`, and retains DMA buffers. After TLS closure it neither retries the write nor cancels the verified slot selection; a second enumeration attempt after STALL also requires confirmed halt.
+- An earlier PC analysis of 50 ARM64 scenarios recorded 25 confirmed properties, 20 cases attributable to three gaps, and five differences for assessment. The comparison checked two NVIDIA archives, 46 files, and 19 source sequences. The same review reran 105 existing checks, some already included in the earlier suite; they must not be added to the new results.
+- The gaps were fixed on the PC: I²C5 retains the first error after GO; the Realtek driver checks queues, halt, reset, and PCIe DMA revocation; xHCI distinguishes USB 2.0 and SuperSpeed ports and rechecks the disk's hub port before writes and after readback. Reboot waits for the cores whose startup was accepted and is blocked if a confirmation is missing, without repeating a completed USB write.
+- microSD operations require a DAT0 check and also use CMD13 only when the card's relative address can be verified. An uncertain completion blocks further operations. Readback does not establish persistence after power loss.
+- An initial build reached the unchanged 6 MiB boot limit; descriptor alignment and code optimization brought the image below it with 4 KiB of headroom. The timing and USB port models were also corrected.
+- The final PC suite passed 751 checks, including 44 xHCI shutdown checks. Another 92 targeted scenarios passed with identical results on two independent builds; they include the initial 50 and must not be counted twice. The kernel, ELF, and APP and MBR images were byte-identical across the two builds.
+- Simulation completed an update from 0.7.742 in A to 0.7.743 in B while preserving A, followed by two LAB USB resumes in B with different keys and restoration of the virtual file.
+- On the Nano, 0.7.742 in A received 0.7.743, wrote and read back B, and accepted reboot. Version 0.7.743 was confirmed in B with the SuperSpeed drive, the GPU in reset, and additional memory online without errors. The `rtcBus` field showed `PACKET`, and the clock check allowed LAB USB to open.
+- Two consecutive reboots requested through LAB USB each produced an authenticated reconnection, `CLEAR OK`, and `BOOT B TARGET A SD LAYOUT OK`. The server created a new successor code for each reboot; the codes were neither recorded nor compared. LAB was still responding over two minutes after the second reboot.
+- The first LAB attempt remained waiting for the network, and a later attempt with the previous code led to a rejected negotiation; a new code allowed installation and testing. The cause of the earlier `RTC BUS` on 0.7.742 remains uncertain: register details were not captured, and the I²C5 fix after GO operates later. The Nano test covers the normal path; driver fault cases remain verified on the PC. The report does not document a separate test of the local `USB RTC` command.
+
+## 0.7.742 · Clock and exFAT verification
+
+- The kernel uses the MAX77620 clock on the A02, comparing it with the CPU timer and authenticating the source without setting the date, changing alarms or power settings, or synchronizing over the Internet. It verifies checksums of both exFAT boot regions and extended signatures. On the PC, 646 checks passed, including 31 calendar and 26 exFAT checks; two automatic resumes were simulated with different keys.
+- On the Nano, the version was written and read back in A, retaining 0.7.741 in B, and confirmed through ordinary LAB after the installation reboot. The SuperSpeed drive passed exFAT checks; the process stopped at I²C5 access before reading the calendar. Two requests read the same diagnosis, with no USB test reboot. Five simulated conditions reproduce the result on the PC; the physical cause remains unknown.
+
+## 0.7.740–0.7.741 · Write handling and resume diagnostics
+
+- Version 0.7.740 checks the drive identity and cache state before and after saving and clearing, with a full-sector readback. On the Nano, reboot and clearing were verified, but reconnection within 90 seconds was not. A software reboot test does not measure persistence after power loss. On the PC, 567 checks passed.
+- Version 0.7.741 added resume diagnostics; on the Nano it confirmed software reboot and clearing and found that the Tegra clock had moved backward relative to the saved sample. The attempt stopped before networking and the second test was suspended. Synthetic-volume tests also found that the parser accepted some damaged exFAT boot regions. On the PC, 589 checks passed.
+
+## 0.7.737–0.7.739 · SuperSpeed connection
+
+- On the Nano, 0.7.737 re-enabled the SuperSpeed root port without detecting the downstream disk. Version 0.7.738 added four-port readings and a stabilization wait: the SuperSpeed drive and paired exFAT file were recognized, but the first LAB USB reboot was blocked by write verification. No resume completed; the exact error stage remains uncertain.
+- Version 0.7.739 separated writing, synchronization, and readback, passing 535 PC checks. On the Nano, a preliminary USB test observed synchronization rejected with write cache declared disabled; no write or test reboot occurred in that session.
+
+## 0.7.736 · LAB drive over USB 3.0
+
+- Added the A02 hub's USB 3.0 branch after PCIe startup. Support is limited to one SCSI Bulk-Only device with 512-byte logical sectors and the LAB exFAT profile; it does not include general mounting, hotplug, or UAS. New `USB SS` and `USB DISK` commands and diagnostics are available through `USB INFO` and LAB.
+- On the PC, 468 checks passed, including 72 targeted USB checks, 18 of them for LAB USB. Simulations covered the USB 2.0 keyboard, two reboots with key renewal, and write, synchronization, and readback failures. The virtual update from 0.7.735 in B to A and comparison of builds succeeded. An isolated verification initially rejected the package because its script retained an earlier hash; repeating it with the final script succeeded with all 468 results matching.
+- After an initial LAB timeout, a new ordinary session verified the package in RAM, wrote and read back 0.7.736 in A while preserving B, and accepted reboot. On the Nano the USB 2.0 keyboard works, but the disk is not detected: the SuperSpeed root port remained `SS.Disabled`, before hub enumeration, capacity reading, and exFAT access. The installation reboot is not a USB resume test.
+- On the PC, the ARM64 model reproduced the stop; an isolated candidate requested an RxDetect transition, checked link stability, and separated disk errors from keyboard handling. It passed 475 checks, including 79 USB checks. The subsequent Nano test is described under 0.7.737.
+
+## 0.7.734–0.7.735 · LAB USB resume
+
+- LAB USB requires initial local consent; after each reboot requested through the session, the PC generates a one-time authorization. The dedicated exFAT drive contains one preallocated 512-byte resume file; no resume secret is written to the microSD. Reconnection to the same PC requires fresh TLS within 90 seconds and verified ticket consumption. The drive can be copied. Each session restarts with up to 100 minutes and 64 requests; ordinary LAB ends at reboot.
+- On the PC, the suites passed 458 and 463 checks respectively; two physical drives were prepared and read back without formatting. Ordinary LAB updated and booted both versions on the Nano. USB tests stopped before filesystem access: the keyboard was present, but no disk was detected on the USB 2.0 branch. Version 0.7.735 uses the second drive and rescans initially empty ports.
+
+## 0.7.733 · LAB session duration
+
+- Prepared on the PC with 450 passing checks; the session limit increases to 100 minutes, while the initial code remains valid for 5 minutes.
+
+## 0.7.732 · GPU reservation and LAB session
+
+- The kernel preserves the controller's full locked reservation and permits the specific A02 GM20B case of 256 KiB reserved and 128 KiB for firmware at the same base. It rereads the boundaries and isolates the pool if they change.
+- The initial `LAB01` is an optional TLS 1.3 session opened by the Nano to a PC on the same LAN and authorized from the keyboard with a one-time code. It permits up to 10 minutes and 64 requests, can be stopped with Esc or `LAB OFF`, and accepts a fixed list of tests and diagnostics. The web dashboard remains read-only and is disabled during LAB; in LAB01 updates and reboot required the local keyboard. Credentials remain local.
+- On the PC, 438 checks passed, including 8 LAB checks. In ARM64 emulation, two combined tests completed 32 synthetic GPU jobs with one authentication; duplicate and interruption protections were also verified. A separate model test ran 32 single sessions and rejected a corrupted result on the 33rd. An A → B slot change with local confirmation was simulated. There are 4 KiB of aligned margin before the boot limit.
+- Initially the Nano transfer was not confirmed. Subsequently, on the Nano in B, LAB02 verified the same version in RAM without writing and completed an ordinary reboot. LAB02 also supports Nano-initiated TLS transfer, a separate `UPDATE APPLY`, and `REBOOT`; later versions were installed using ordinary LAB. No new direct test of simultaneous use of all 128 cores is documented here.
+
+## 0.7.731 · Automatic RAM and GPU reuse
+
+- The version enables the volatile 64 MiB CPU pool at boot after GPU reservation checks. After clean closure, `GPU REARM` allows new sessions while retaining the authenticated context and reserved DMA pages. On the PC, 429 checks passed.
+- On the Nano, the 64 MiB pool activated with the GPU off. At the GPU check, a WPR boundary different from the physical 256 KiB reservation caused the kernel to isolate the pool and stop before ACR; no new computation was run.
+
+## 0.7.730 · Combined RAM and GPU test
+
+- The local `RAM TEST`, `RAM GPU`, and `RAM STATUS` commands prepare and monitor six passes over all 16,384 pages of the additional 64 MiB, writing and reading 384 MiB each. RAM is reserved exclusively for the test, zeroed at the end, and isolated on memory error; GPU DMA areas remain separate.
+- The combined test includes 16 Maxwell jobs: twelve over 16,384 pixels and four FP32 jobs. `COMBINED PASS` requires RAM coverage, verified results, clean release, and at least one 256-byte block checked with the GR engine busy before and after the read while completion remains pending. This is sampled overlap, not a direct measurement of all 128 cores. Details are readable for 60 seconds with `WEB RAM`; the microSD report is disabled.
+- On the PC, 421 suite checks passed, including 15 integrated-test checks. With ARM64 emulation and a simulated GPU, complete passes, fault isolation, and 16 results succeeded, with 14 jobs sampled. Additional tests ruled out false positives when GR was busy on only one side of the read or release had a DMA error; the independent monitor recognized the expected signature and rejected an altered one.
+- Another 23 NVIDIA reservation checks, 72 maps, and a simulated update from 0.7.729 in A passed, with B verified and A unchanged. A version limit in the script that prevented boot-report checks was corrected.
+- In the subsequent physical test, the TLS update from 0.7.729 in A and boot of 0.7.730 in B succeeded. One `RAM GPU` session returned `COMBINED PASS` in 11.390 seconds: six passes over 64 MiB, 384 MiB written and 384 MiB read without errors, and 16 consecutive Maxwell jobs verified in the same session.
+- The test recorded 1,144 valid 256-byte comparisons with sampled overlap with the GR engine, at least one per job. The channel was released; two subsequent readings confirmed the CPU pool entirely free and reservations unchanged. DMA pages remain reserved until physical power-off. A second session was not run during the same boot.
+- On the PC, signatures from the physical test matched the reconstructed references. The four FP32 tests are compatible with simultaneous use of 128 units under the warp model; the scalar-results bound remains inconclusive. There is no direct per-core measurement, and GR samples do not measure total overlap duration.
+
+## 0.7.729 · CPU pool activation on the Nano
+
+- After LAN updates, 0.7.729 booted in slot A, retaining 0.7.728 in B. It recognizes an empty initrd when both boundaries match, are valid, and fall within a declared bank; malformed-interval and overlap checks remain active.
+- On the Nano, the preliminary GPU check moved the map from `WAIT WPR` to `READY`; the local `RAM ON` command activated the 64 MiB CPU pool, left free after a two-page test. The MMU uses 4 KiB of the original pool. Two readings after `GPU OFF` confirmed an unchanged map, GPU in reset, zero errors, and no GPU jobs. The extension remains optional at each boot.
+- The boot declares 4,064 MiB of 4,096 MiB. WPR1 and BPMP fall within the first of two undeclared gaps and must not be subtracted twice. Another 2,208 MiB remain candidates outside the allocators. The physical test sampled 64 points: it did not verify every cell or every firmware reservation; a subsequent GPU test is described under 0.7.730.
+- On the PC, 401 suite checks, five targeted initrd tests, and 23 supplementary NVIDIA checks passed, along with a simulated B → A transfer and independent comparison of the maps received from the Nano.
+
+## 0.7.728 · RAM interval diagnostics
+
+- After 0.7.727 blocked the extension, 0.7.728 added `RAM WHY` and limited interval diagnostics in the local `WEB RAM` window. On the Nano it identified an empty initrd with matching boundaries, addressed in 0.7.729.
+
 ## 0.7.727 · RAM map and optional CPU pool
 
 - The parser reads all active memory banks and combines Device Tree, boot, and GPU reservations without double-counting, distinguishing fixed, held, candidate, and undeclared pages.
 - The optional 64 MiB CPU pool is separate from the existing 4 MiB driver pool and is disabled at boot. Activation requires a valid map, a WPR check through GPU ACR, MMU checks, and the local `RAM ON` command. With the dashboard enabled, `WEB RAM` makes the inventory readable on the LAN for 60 seconds without exposing memory contents. The dashboard is updated in Italian and English.
 - On the PC, 391 checks passed, including 14 memory checks. ARM64 emulation allocated and freed 16,384 pages together, tested MMU and readback errors, and simulated 16 GPU jobs. Verification also covered 72 maps against an independent bitmap, the static A02 reference, both slots, and an in-memory TLS transfer from 0.7.726.
 - Development corrected a potential double-count of the video window and the simulator's limit for large Device Trees; no outstanding errors were reported in the final checks.
-- Nano testing is deferred: no contact with the device or microSD update occurred. The actual Device Tree, reservations, availability of a suitable window, and physical activation still require verification. The last version tested on the Nano remains 0.7.725.
+- A later PC comparison against 30 NVIDIA T210 R32.7.1 files verified in the original archives identified risks in the first build involving overlaps with video LUTs and boot data, and between WPR1 and other reservations. The parser was corrected for surfaces, LUTs, diagnostic data, nvdumper, and the LP0 vector. The corrected build blocks conflicts, rereads WPR1 before `RAM ON`, and withdraws the mapping if a later check detects changes or loss of validity.
+- The 64 MiB remain optional, CPU-only, and separate from Linux CMA. The static reference's VPR placement window is conservatively excluded; GM20B WPR1 is distinct from VPR and other engines' areas. On the PC, 23 separate dedicated checks passed, including 6 source checks and 17 emulated groups. The additional GPU-to-memory-controller comparison uses synthetic values, with no new Nano readings.
+- In the first Nano test, 0.7.727 blocked the extension because of an interval error. The diagnosis and later activation are described under 0.7.728 and 0.7.729.
 
 ## 0.7.726 · GPU job series and FP32 test
 
@@ -41,7 +132,7 @@ No changes have been announced here yet.
 - No verified public event was identified that directly counts all 128 FP32 cores operating simultaneously on GM20B. In the model, equal duration and per-partition totals can correspond to either zero or 131,072 full cycles: `FULL` remains a model-dependent lower bound.
 - The 4 MiB dynamic pool is included in the 6,132 KiB RAM image; the 4,092 MiB outside the pool also include occupied or reserved areas. There are 8 KiB of aligned growth before the A/B validation limit. With 16 jobs and 1080p HDMI simulated, 2,288 or 1,456 KiB remain free depending on the FECS context; fragmentation can prevent contiguous allocations.
 - An initial device-tree test was corrected by running the parser before MMU activation; three synthetic DTBs with and without reservations produce the same boot structure. The 0.7.726 parser could not safely select additional RAM. At that stage, a separate 64 MiB CPU area was proposed subject to an inventory of actual reservations; 0.7.727 prepares optional activation.
-- Version 0.7.726 still needs installation and testing on the Nano: the dashboard did not respond to the read request and no card write was performed. The last successful hardware test remains the single job in 0.7.725; simultaneous occupancy of all 128 cores has not been confirmed.
+- During this activity, 0.7.726 was not installed on the Nano: the dashboard did not respond to the read request and no card write was performed. At that time the verified GPU computation was the single job in 0.7.725; the subsequent 16-job test is described under 0.7.730.
 
 ## 0.7.725 · First verified Maxwell computation
 
