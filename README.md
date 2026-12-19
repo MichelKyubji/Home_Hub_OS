@@ -32,11 +32,11 @@ The work explores operating system building blocks including memory management, 
 |---|---|
 | Boot and console | Kernel booted on the Nano A02; HDMI console and physical keyboard verified. |
 | Network and local dashboard | Ethernet, DHCP, and status page verified on the Nano in the versions noted below. |
-| Additional CPU memory | With 0.7.730 the Nano completed six passes over the 64 MiB pool; a GPU check isolated the pool in 0.7.731. The 0.7.732 fix awaits Nano testing. |
+| CPU and GPU memory | Version 0.7.755 verified release and reuse of the 3,628 MiB shared pool on the Nano. |
 | Home sensors | Experimental reception and pairing; further device and security testing is needed. |
 | GPU | With 0.7.730 the Nano verified 16 consecutive Maxwell jobs and channel release; individual core activity was not directly measured. |
 | LAN updates | A → B and B → A transitions verified on the Nano; recovery from power loss has not been tested. |
-| LAB test session | Two consecutive USB resumes were verified on the Nano with 0.7.744; fault cases remain tested on the PC. |
+| LAB test session | Authenticated USB resume and concurrent web and LAB at idle verified on the Nano with 0.7.750. |
 | Remote access and data delivery | Future goals; not available as complete features. |
 | HomeKit and Google Home | Proposed integrations to assess; not yet available. |
 
@@ -62,6 +62,22 @@ The following observations come from the project's development documentation and
 The 0.7.743 startup profile measured 901 ms for the SuperSpeed hub on the Nano and reproduced dashboard clock jumps on the PC. Version 0.7.744 corrected wait and deadline handling.
 
 Version 0.7.744 is installed in A on the Nano. Two warm boots confirmed regular dashboard, keyboard and thermal services, with local LAB verification finishing at 4,655 and 4,706 ms. The PC passed 751 checks, 92 driver tests and 12 startup profiles. Cold boot, boot without a disk, optical HDMI timing and physical key-to-pixel latency remain to be measured.
+
+Version 0.7.748 passed 800 checks on the PC. In the A02 model, VPR selection brings the pool to 3,644 MiB at 480p and 3,636 MiB at 1080p. Six passes and simulated GPU sessions verified zeroing and reuse. Capacity depends on the boot map. Physical testing remains pending.
+
+The earlier 0.7.747 study evaluated isolated fragment prototypes for another 6 MiB or about 8.5–9.7 MiB. These alternatives remain experimental.
+
+ A separate 0.7.748 study simulated reversible lending of up to 368 MiB from the VPR reservation with hardware protection inactive and locked. The installable version retains the full 400 MiB reservation. Lending still requires Nano verification.
+
+On the Nano, 0.7.749 confirmed 2,272 MiB free at idle and 60 valid web samples. RAM INFO and web agreed. Peak usage was 4 KiB. Version 0.7.750 booted in A and verified concurrent read-only dashboard and LAB USB operation at idle. The PC passed 817 standard checks. Coexistence under GPU load or RAM stress and independent service shutdown remain unverified on the Nano.
+
+Version 0.7.751 booted on the Nano in B with successful LAB USB resume. The NVIDIA monitor confirmed the 400 MiB VPR reservation, bringing shared RAM to 3,628 MiB (+1,356). On the Nano, `RAM GPU` passed six full-pool passes and 16 Maxwell jobs in 18 minutes 40 seconds with no errors. Samples confirm CPU/GPU overlap without measuring individual CUDA cores. The channel was released and the pool was free again. Direct GPU use of the pool during ordinary CPU allocations remains to be tested. The PC passed 846 standard checks and independent result verification.
+
+Version 0.7.752 booted on the Nano in A. `RAM DIRECT` verified a series of 16 Maxwell jobs with ordinary CPU allocations on distinct pages of the same 3,628 MiB pool. The GPU pinned 432 KiB, with results confirmed twice by the PC. No RAM errors were observed. The PC passed 852 checks. The test does not measure instantaneous occupancy of individual CUDA cores or establish GPU access to the entire pool. Software reboot after DMA remains blocked.
+
+Version 0.7.754 passed `GPU SWEEP` on the Nano in 199.787 s. Maxwell inverted data in place and the CPU verified 951,058,432 words without differences. In that version the pool remains DMA-pinned until physical power-off. The PC passed 871 checks. The 86.35% FP32 estimate at four warps depends on the model and applies to the probes only. It does not directly measure individual cores or simultaneity during RAM access.
+
+Version 0.7.755 completed five sessions in one Nano boot, with 80 Maxwell jobs. After four sessions, a second manually authorized LAB USB connection verified the already active GPU and completed another `RAM DIRECT`. The PC confirmed `PC DIRECT MATCH`. Shared RAM was free after each test. The PC passed 887 checks. Tests do not directly measure simultaneous activity of individual CUDA cores. Reboot and update restrictions remain after computation.
 
 ## Status and limitations
 

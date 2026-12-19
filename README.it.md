@@ -32,11 +32,11 @@ Il lavoro esplora alcuni componenti di base di un sistema operativo: gestione de
 |---|---|
 | Avvio e console | Kernel avviato sul Nano A02; console HDMI e tastiera fisica verificate. |
 | Rete e pannello locale | Ethernet, DHCP e pagina di stato verificati sul Nano nelle versioni indicate sotto. |
-| Memoria CPU aggiuntiva | Con la 0.7.730 il Nano ha completato sei passate sul pool da 64 MiB; nella 0.7.731 un controllo GPU ha isolato il pool. La correzione 0.7.732 attende il collaudo sul Nano. |
+| Memoria CPU e GPU | La 0.7.755 ha verificato sul Nano il rilascio e il riuso del pool condiviso da 3.628 MiB. |
 | Sensori domestici | Ricezione e abbinamenti sperimentali; necessarie ulteriori verifiche sul dispositivo e della sicurezza. |
 | GPU | Con la 0.7.730 il Nano ha verificato 16 lavori Maxwell consecutivi e il rilascio del canale; nessuna misura diretta dell'attività dei singoli core. |
 | Aggiornamenti dalla LAN | Passaggi A → B e B → A verificati sul Nano; il recupero dopo perdita di alimentazione non è stato collaudato. |
-| Sessione di prova LAB | Due riprese USB consecutive sono state verificate sul Nano con la 0.7.744; i casi di guasto restano verificati sul PC. |
+| Sessione di prova LAB | Ripresa USB autenticata e coesistenza con il web a riposo verificate sul Nano con la 0.7.750. |
 | Accesso remoto e invio a server | Obiettivi futuri; non disponibili come funzionalità complete. |
 | HomeKit e Google Home | Integrazioni previste da valutare; non ancora disponibili. |
 
@@ -62,6 +62,22 @@ Le seguenti osservazioni provengono dalla documentazione di sviluppo del progett
 Il profilo della 0.7.743 aveva misurato 901 ms per l'hub SuperSpeed e riprodotto sul PC i salti dell'orologio sul pannello. La 0.7.744 ha corretto la gestione delle attese e delle scadenze.
 
 La 0.7.744 è installata in A sul Nano. Due avvii a caldo hanno confermato il servizio regolare del pannello, della tastiera e del controllo termico, con verifica locale LAB terminata a 4.655 e 4.706 ms. Sul PC sono passati 751 controlli, 92 prove dei driver e 12 profili di avvio. Restano da misurare l'avvio a freddo, l'avvio senza disco e la latenza fisica HDMI e dal tasto al pixel.
+
+La 0.7.748 ha superato 800 controlli sul PC. Nel modello A02 la scelta della riserva VPR porta il pool a 3.644 MiB a 480p e 3.636 MiB a 1080p. Sei passate e sessioni GPU simulate hanno verificato azzeramento e riutilizzo. La capacità dipende dalla mappa di avvio. Il collaudo fisico resta da eseguire.
+
+Lo studio dei piccoli frammenti sulla 0.7.747 ha valutato prototipi isolati da 6 MiB o circa 8,5–9,7 MiB aggiuntivi. Queste alternative restano sperimentali.
+
+Uno studio separato sulla 0.7.748 ha simulato il prestito reversibile fino a 368 MiB della riserva VPR con protezione hardware inattiva e bloccata. La versione installabile conserva tutti i 400 MiB riservati. Il prestito richiede ancora verifica sul Nano.
+
+Sul Nano la 0.7.749 ha confermato 2.272 MiB liberi a riposo e 60 campioni web validi. RAM INFO e web concordano. Il picco era 4 KiB. La 0.7.750 è avviata in A e ha verificato la coesistenza del pannello di sola lettura e di LAB USB a riposo. Sul PC sono passati 817 controlli standard. Coesistenza sotto carico GPU o stress RAM e spegnimento indipendente dei servizi restano da verificare sul Nano.
+
+La 0.7.751 è stata avviata sul Nano in B con ripresa LAB USB riuscita. Il monitor NVIDIA ha confermato la riserva VPR di 400 MiB, portando la RAM condivisa a 3.628 MiB (+1.356). Sul Nano `RAM GPU` ha superato sei passate sull'intero pool e 16 lavori Maxwell in 18 minuti e 40 secondi, senza errori. I campioni confermano sovrapposizione CPU/GPU, senza misurare i singoli core CUDA. Il canale è stato rilasciato e il pool è tornato libero. Resta da verificare l'uso diretto del pool da parte della GPU durante le normali allocazioni CPU. Sul PC sono passati 846 controlli standard e la verifica indipendente dei risultati.
+
+La 0.7.752 è avviata sul Nano in A. `RAM DIRECT` ha verificato una serie di 16 lavori Maxwell con normali allocazioni CPU su pagine distinte dello stesso pool da 3.628 MiB. La GPU ha vincolato 432 KiB, con risultati confermati due volte dal PC. Nessun errore RAM osservato. Sul PC sono passati 852 controlli. Il test non misura l'occupazione istantanea dei singoli core CUDA né dimostra l'accesso GPU all'intero pool. Il riavvio software dopo il DMA resta bloccato.
+
+La 0.7.754 ha superato `GPU SWEEP` sul Nano in 199,787 s. Maxwell ha invertito sul posto e la CPU ha verificato 951.058.432 parole senza differenze. In quella versione il pool resta vincolato al DMA fino allo spegnimento fisico. Sul PC sono passati 871 controlli. La stima FP32 del 86,35% a quattro warp dipende dal modello e riguarda le sole sonde. Non misura direttamente i singoli core o la simultaneità durante gli accessi RAM.
+
+La 0.7.755 ha completato sul Nano cinque sessioni nello stesso avvio, con 80 lavori Maxwell. Dopo quattro sessioni, una seconda connessione LAB USB autorizzata manualmente ha verificato la GPU già attiva e completato un nuovo `RAM DIRECT`. Il PC ha confermato `PC DIRECT MATCH`. Dopo ogni prova la RAM condivisa era libera. Sul PC sono passati 887 controlli. Le prove non misurano direttamente l'attività simultanea dei singoli core CUDA. Restano i vincoli sul riavvio e sugli aggiornamenti dopo il calcolo.
 
 ## Stato e limiti
 
