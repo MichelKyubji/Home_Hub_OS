@@ -45,7 +45,7 @@ Il lavoro esplora alcuni componenti di base di un sistema operativo: gestione de
 - Home Hub OS si è avviato sul Jetson Nano A02 con console HDMI, tastiera USB e pannello web locale.
 - Gli aggiornamenti tra slot e la ripresa LAB USB sono stati verificati sul dispositivo.
 - La 0.7.755 ha completato cinque sessioni Maxwell nello stesso avvio e restituito il pool condiviso da 3.628 MiB dopo ogni prova.
-- La 0.7.757 introduce la riaccensione GPU senza riavvio della CPU. Le quattro correzioni PMU hanno superato le prove simulate sul PC. Il collaudo sul Nano resta da fare; CBC resta disattivata.
+- La 0.7.765 rafforza i controlli di alimentazione e calibrazione, provati solo sul PC. Sul Nano resta la 0.7.764. Il [changelog](CHANGELOG.it.md) riporta i dettagli.
 
 Per la cronologia, i risultati dettagliati e i limiti delle singole prove consulta il [changelog](CHANGELOG.it.md).
 

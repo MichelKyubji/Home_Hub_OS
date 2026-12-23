@@ -8,6 +8,71 @@ This changelog records notable Home Hub OS versions. It is not a complete histor
 
 No changes have been announced here yet.
 
+## 0.7.765 · Power and calibration checks
+
+- The driver checks PWM and power waits during shutdown and restoration using a monotonic counter and blocking anomalies. LAB GPU TRIM and GPU PROFILE expose validity, cause, estimate and CAL_DONE phases for the same sample. Failed reads invalidate the previous code.
+- CAL_DONE covers both accesses at the reference switch in step 20. The factory profile accepts a continuously high level. Thresholds unchanged, CBC disabled.
+- PC only: 158 checks passed, 114 FullRam and 44 additional. Two identical builds, six passes and zeroing on simulated 2,272 and 3,644 MiB profiles, ten B1 cycles. Verified 98 CAL_DONE paths and eight factory sequences. Two test expectations were corrected and rerun.
+- No Nano access. The previous out-of-range case remains blocked in simulation. Electrical origin and GPCPLL stability on the board remain unverified.
+
+## 0.7.764 · TRIM fault diagnostics
+
+- Subsequent PC-only study preparing future 0.7.765. Comparison with NVIDIA R32.7.1 examined calibration, CVB curve, PWM regulator, external reference and DET_MAX. The model confirms the precautionary block at step 24 before VCO. PLL LOCK alone does not establish loss of lock or overvoltage.
+- Seven targeted runs passed, including 128 synthetic codes, anomalies, GPU cycles, TRIM sequences and access comparisons. Power waits, detector data validity and CAL_DONE completion remain to be qualified. Kernel, images, thresholds and protections unchanged. FullRam not rerun, no new Nano test or 0.7.765 image. Actual voltage, physical cause and GPCPLL stability remain open.
+
+- Nano A02: LAB USB update from A to B verified, reboot and automatic reconnection succeeded. Layout verified, CBC disabled. One GPU power-on. GPU TRIM retained PLL LOCK at step 24 and STOPPED 0/8. The CFG3 detector check exceeded its upper limit before VCO selection. No distinct power or bus error reported. No computation or ACR requested. Session interrupted and physical power-off confirmed.
+- PC checked the image and package against the tested build. ARM64 simulation reproduced 18 diagnostic fields, with six comparisons, three accepted and three blocked. The message does not establish loss of lock. Physical cause, actual voltage and GPCPLL stability remain unknown; no retroactive attribution to 0.7.763.
+
+- The kernel retains the first power, bus and GPCPLL anomaly, first source and completed window count in RAM. LAB GPU TRIM reads the copy without new hardware accesses. Early faults are distinguishable from IDLE 0/8. POWER OFF NANO retains priority. CBC disabled.
+- PC only: two identical builds, 157 groups passed, including 113 FullRam and 44 additional. Six passes and zeroing on simulated 2,272 and 3,644 MiB profiles. Early faults, interruptions, LAB USB, virtual update and simulated computation passed. Image comparison covered 61 scenarios. APP fingerprint preliminary checks were corrected and rerun.
+- Nano is off, last version 0.7.763 in A with IDLE 0/8 and HOLD. No physical 0.7.764 test. Cause and GPCPLL stability remain unverified.
+
+## 0.7.763 · Eight TRIM windows
+
+- Nano A02: LAB USB update from B to A verified, reboot and automatic reconnection succeeded. One GPU power-on. At six seconds GPU TRIM showed IDLE 0/8; at twelve seconds STATUS requested GPU HOLD and physical power-off. No frequency validated, authentication, computation or DMA reservation. CBC disabled, no RAM errors. LAB interrupted and power-off confirmed.
+- Separate PC replay: five simulated faults reproduce the two observations, and two controls distinguish a valid series from low-frequency rejection. Physical cause remains unknown. Actual stability and frequency remain unverified.
+
+- GPCPLL B1 now requires eight consecutive independent windows before ACR, nominally one second apart. Each window requires two matching readings. Only 4,533 and 4,534 are accepted; 4,532 blocks computation for the cycle. A separate launch check remains. The first anomaly is retained in RAM for GPU TRIM. CBC disabled.
+- PC only: 156 checks passed, including 112 FullRam. Two identical builds, six passes on synthetic 2,272 and 3,644 MiB profiles, zeroing and reuse. Verified 256 allowed orders, 30 interruptions, ten simulated GPU cycles and virtual B-to-A update. The 3,628 MiB profile passed 49 simulated completions.
+
+## 0.7.762 · GPCPLL B1 startup
+
+- Nano A02: verified installation in B, retaining 0.7.761 in A. Reboot and LAB USB resumption succeeded. PLL completed step 26 without bus errors. Two matching TRIM readings indicated 217.536 MHz against 217.600 MHz requested, one count below minimum. PLL RATE and CLOCK HOLD blocked ACR. No computation, private DMA or CBC.
+- PC review prevented GPU OFF during CLOCK HOLD. LAB closed and physical power-off was confirmed. ARM64 replay with the NVIDIA routine verified conversion, threshold and first-sample retention, including adjacent and discordant values. Image unchanged. The cause of the deviation, stability under load and return to bypass remain unverified.
+
+- Implemented cold start and shutdown of GM20B B1 GPCPLL on A02 for the profile captured in 0.7.761. Target 217.6 MHz. No change to requested voltage or firmware.
+- Detector and two TRIM windows are checked before computation, with readbacks, temporary MMU permissions and LAB GPU PROFILE diagnostics. Bypass is restored before isolation. Anomalies block progress and retain DMA if shutdown is uncertain. CBC disabled.
+- PC only: two identical builds, 155 commands passed, 111 FullRam and 44 additional. Six passes on synthetic 2,272 and 3,644 MiB profiles, zeroing and reuse. NVIDIA comparisons covered 1,107 cases and 720 profiles. Ten simulated B1 cycles and virtual update with LAB resumption passed. Shutdown faults retained 348 private pages.
+- Nano remains on 0.7.761. Broadcast values, calibration, actual frequency, computation and return to bypass remain to be verified on hardware.
+
+## 0.7.761 · Read-only Maxwell diagnostics
+
+- Nano A02: verified installation in A, 0.7.760 retained in B, reboot and LAB USB resumption succeeded after initial expired or rejected attempts. One GPU power-on. B1 profile, speedo class 2, ADC calibration present. Diagnostic fields remained in RAM after GPU OFF.
+- Bus and TRIM timing passed, but GPCPLL was disabled, bypass active, SVOP and override zero, idle factor 5. Two zero counts triggered CLOCK HOLD before ACR. No computation, CBC disabled. GPU returned to reset, no occupied DMA pages, 3,628 MiB free without errors, VPR verified and LAB closed.
+- Separate PC ARM64 replay reproduced the block and compared the NVIDIA sequence. 217.6 MHz is a simulated target. Cause of zero and electrical behavior remain unverified; no new PLL or voltage programming.
+
+- GPU PROFILE in console and authenticated LAB, and GPU ADC and GPU IDLE in console expose silicon profile, ADC calibration, PWM and PLL, SVOP and THERM fields with validity. Requests read RAM copies. PWM does not certify actual voltage.
+- Late PRI invalidates the field and blocks the sequence; STALE rejects positive counts without TRIM confirmation. Protections remain active, CBC disabled, with no new PLL, voltage or slowdown programming.
+- PC only: 69 distinct commands passed, two identical builds, 720 combinations with NVIDIA functions, 64 idle values and 24 faults. The 1,107 prior cases, virtual LAB USB B-to-A update and simulated GPU cycles passed. Build limit and premature validation on late PRI were corrected. FullRam was not rerun.
+
+## 0.7.760 · TRIM timing
+
+- Subsequent PC-only investigation preparing 0.7.761, with project version unchanged. The GPCPLL comparison with NVIDIA R32.7.1 verified 29 files and 1,107 ARM64 cases including simulated faults. Three regressions passed. FullRam was not rerun.
+- GPCPLL preparation, bypass, VCO, slowdown and thermal protections remain to be qualified. Synthetic matrices do not authorize a Nano frequency; the zero TRIM count remains unexplained. Kernel and images unchanged, CBC disabled. No new Nano test.
+
+- On Nano A02, 0.7.760 was installed and verified in B, retaining 0.7.759 in A. LAB USB resumed. One GPU power-on passed both waits and 16 bus checks. TRIM returned zero twice, blocking at FIRST ZERO before ACR. No computation or completed cycle. GPU returned to RESET, rearm requires reboot, zero DMA pages, 3,628 MiB free and VPR verified. LAB closed.
+- The timer uses one origin and rounded-up thresholds. LAB GPU INFO exposes timer frequency and wait durations. Automatic blocking remains active and CBC disabled.
+- PC only: 152 commands passed, including 108 FullRam. Reproducible builds, six passes and 16 simulated jobs per 2,272 and 3,644 MiB profile, ten simulated GPU cycles and virtual A/B update. Separate verification reproduced all 26 physical fields and compared bypass, selector, GPCPLL and slowdown with NVIDIA R32.7.1. The zero-count cause remains unknown. No PLL programming on the Nano.
+
+## 0.7.758 · Clock and bus diagnostics
+
+- Nano A02 test on December 22. Installation to B, verification, reboot and LAB USB resumption succeeded, retaining 0.7.757 in A. VPR verified, 3,628 MiB shared memory free and zero RAM errors. At first GPU ON the initial bus check passed, the clock measurement was rejected and the next check reported a PRI error. Startup stopped before ACR, with no computation or completed cycle. No L2/CBC samples; CBC disabled. LAB closed normally and the Nano was physically powered off.
+- Four PC reproductions on the same kernel confirmed all 16 diagnostic fields. The fault-free measurement-window count was corrected. NVIDIA configures PRIV_RING before clock initialization, while Home Hub does so later. Its relation to the block remains unverified on the Nano, along with L2/CBC geometry and GPU cycles.
+
+- Maxwell now retains the first rejected clock measurement and first bus anomaly in RAM per cycle. Local `GPU CLK` and `GPU BUS`, and LAB responses to `GPU INFO`, `GPU ACR` and `GPU OFF`, expose the phase, reason and available fields. A cold rejection does not rearm the counter for another measurement. CBC remains disabled and protections remain active.
+- PC only. Two builds matched and 35 selected test groups passed. Three previously indistinguishable error scenarios were separated in emulation. Virtual A-to-B update, LAB USB reconnection, three consecutive GPU cycles and ten independent cycles passed, as did memory reuse with 49 simulated jobs on the 3,628 MiB model. FullRam was not rerun.
+- The preceding preparation was PC-only.
+
 ## 0.7.757 · Explicit GPU power-on
 
 - On the A02 profile, `GPU ON` can restart Maxwell after verified `GPU OFF DMA RELEASED` or `GPU OFF NO DMA` without rebooting the CPU. The kernel checks power, reset, isolation, memory, WPR and absence of pending DMA. It rebuilds the context, takes fresh clock and temperature samples and repeats authenticated startup. `GPU REARM` remains available with the GPU on. Missing assurances require a controlled reboot or, with uncertain isolation, physical power-off.
@@ -88,6 +153,30 @@ No changes have been announced here yet.
 - ARM64 Unicorn rejected 51 initial alterations, 68 at final data access, 60 bit changes in four waits and 100 alterations between cache and final check. After the GPU OFF wait, anomalous releases fell from 7 of 10 to zero. Ten simulated cycles returned 348 private pages each.
 - Grouped PC suite: 101 FullRam commands and 22 additional checks passed. The 2,272 and 3,644 MiB profiles completed six passes, 16 simulated GPU jobs each, zeroing and reuse. The 2 GiB block passed. Two builds matched. Zig cache and Unicorn bench memory issues were resolved. Seven variations remain accepted in the CBC-off test. Active compression was not qualified and the Nano was not accessed. Physical timing, DMA and power cycles remain to be tested.
 - The 40 observations with an artificial change after the final read remain separate, with no evidence of real concurrency. Seven prior CBC observations were confirmed with compression off. The bench was corrected after two partial runs; the dedicated GPU OFF check matches the full repeat. No new FullRam, kernel change or Nano test. CTXEN and selector readability and stability, timing and internal PMU behavior remain to be verified on hardware.
+
+- New PC-only L2 comparison. Across 250 ARM64 experiments, seven variations at ten points were characterized, with 60 expected blocks. Isolated injections of persistent local TSTG cleaning or invalidation signals can let the model advance and return shared and private pages. Whether these states are independent on hardware remains unknown. The other five variations concern bypass, a local interrupt without summary and three CBC metadata fields.
+- The prior audit compared 11 NVIDIA R32.7.1 functions in 46 simulated cases. An isolated read-only prototype passed 90 paired comparisons, 36 allowed and 54 expected blocks. The 127 fingerprints and four artifacts matched the prior FullRam run, not repeated in that audit.
+- Build `615006887df6` integrates the two L2 checks. After PRIV_RING it reads TSTG cleaning and invalidation for each active controller, waits for two idle samples and rechecks ownership. A 4 ms deadline, invalid read or activity at final check blocks the operation and retains DMA constraints. CBC stays disabled.
+- Of 250 simulated cases, 50 newly block as expected and 200 decisions are unchanged. Five observations remain on bypass, local interrupt without summary and CBC metadata.
+- 126 PC commands passed, 102 FullRam and 24 additional. Six passes on each 2,272 and 3,644 MiB profile, 16 simulated GPU jobs each, zeroing and reuse. Ten simulated GPU cycles passed. After Zig cache and LAB APP fingerprint issues, two builds matched and the 27-command group passed on repeat. No Nano access occurred. Real timings, DMA and cycles remain to be verified.
+
+- Build `54061ccf97c9` fixes the two high-priority L2 issues. After PRIV_RING it samples interrupts for each active section even without a summary, allows only enable bits and checks bypass bit 28 is zero. Read errors or anomalies retain the block without retrying the command or returning pages early. No corrective register writes. CBC remains disabled; tag count, size and base still need qualification.
+- Across 250 cases, 60 new expected blocks, 110 retained blocks and 80 unchanged advances. 288 interrupt samples, 120 combined cases, eight inherited anomalous states and ten simulated cycles passed.
+- All 128 PC commands passed, 103 FullRam and 25 additional. Six passes on each simulated 2,272 and 3,644 MiB profile, 16 simulated GPU computations per profile, zeroing and reuse. Zig cache access and APP fingerprint indentation in LAB and update tests were corrected, preserving the exact check. Two builds matched. No Nano access; initial values, timing and physical GPU cycles remain to be verified.
+
+- PC follow-up on the three CBC observations, with kernel and automatic blocks unchanged. The ARM64 probe covered 20 NVIDIA R32.7.1 functions and the tag-mapping branch: 189 distinct scenarios and 7 inputs rejected by precheck. 21 targeted checks passed. The 132 fingerprints and four artifacts match the previous FullRam run, which was not repeated.
+- In the model, different geometries can have the same capacity and the saved base does not confirm the actual destination. Nine invalidation timeouts are not propagated by the initial function; 18 zeroing timeouts stop mapping. With the second block limits unchanged, 12,640 tags remain uncovered. These were injected faults, not observed on the Nano. The emulated linear path blocked 38 table/instance alterations and 12 pending-CBC-transfer cases.
+- CBC remains disabled and no real compressed data was generated. The first proposed hardware test measures only parameters already read with CBC off. Activation requires a qualified private area, confirmed invalidation, zeroing and final flushing, and independent verification of linear output data. No Nano access occurred.
+
+- Build `fe596d38d1ad` adds keyboard commands `GPU L2` and `GPU CBC` and L2/CBC parameters to authenticated LAB USB `GPU IRQ`. Post-PRIV_RING readings are stored in RAM and available after `GPU OFF`. No new GPU reads or HTTP extension. CBC remains disabled and memory linear.
+- The deadline includes slow reads, requires two idle samples and rechecks both global bits after private tables. Late anomalies block submission, rearm and page return. No forced cleaning or writes to tags of uncertain ownership.
+- In simulation, all 20 previously allowed late-activity cases now block; five normal controls passed on both images. Three diagnostic cycles, 58 targeted timing tests and ten-power-on regression passed.
+- All 134 distinct PC commands passed, 104 FullRam and 30 additional. Six passes on each simulated 2,272 and 3,644 MiB profile, 16 simulated GPU jobs per profile, zeroing and reuse. Two independent builds matched for kernel, ELF, APP and MBR image. Preliminary cache, APP fingerprint, timing, emulator resource and PC checker expectation issues were resolved and affected tests passed on repeat.
+- No Nano access or installation. Geometry, stability and timings with CBC off remain to be measured. Compressed surfaces still require tag-area ownership, base and range and operation confirmations, and independent verification of linear data returned to the CPU.
+
+- Physical test on December 21. On the Nano A02, 0.7.757 was installed and booted in A through LAB USB, preserving 0.7.755 in B. Automatic resume succeeded, VPR was verified, and 3,628 MiB were free with zero RAM errors.
+- GM20B left reset, but precheck blocked startup before ACR because the monitor supplied no valid frequency. No computation or L2/CBC samples. Controlled shutdown reported BUS FAULT and requested physical power-off, confirmed by the operator. None of the three planned cycles completed. CBC remains disabled.
+- Four ARM64 PC tests passed. Three synthetic clock and bus fault combinations reproduce the block; an unstable counter alone on a regular bus permits shutdown and requires reboot. The responsible Nano register is unidentified. The first clock and bus anomaly, actual L2/CBC geometry, drain and stability across cycles remain to be verified.
 
 ## 0.7.756 · Terminal GPU shutdown
 

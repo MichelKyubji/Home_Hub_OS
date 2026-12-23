@@ -45,7 +45,7 @@ The work explores operating system building blocks including memory management, 
 - Home Hub OS booted on the Jetson Nano A02 with an HDMI console, USB keyboard and local web dashboard.
 - Slot updates and LAB USB resume have been verified on the device.
 - Version 0.7.755 completed five Maxwell sessions in one boot and returned the 3,628 MiB shared pool after each test.
-- Version 0.7.757 introduces explicit GPU power-on without a CPU reboot. The four PMU fixes passed simulated PC tests. Nano testing remains pending; CBC stays disabled.
+- Version 0.7.765 strengthens power and calibration checks, tested only on the PC. The Nano remains on 0.7.764. See the [changelog](CHANGELOG.md) for details.
 
 See the [changelog](CHANGELOG.md) for the history, detailed results and limits of individual tests.
 
