@@ -42,10 +42,42 @@ The work explores operating system building blocks including memory management, 
 
 ## Observations so far
 
+Version 0.7.793 booted in A. INA observed BUSY with packet mode enabled and stopped before sensor access. See the [changelog](CHANGELOG.md).
+
+Version 0.7.792 booted in B. INA observed BUSY throughout its bounded window before sensor access. See the [changelog](CHANGELOG.md).
+
+Version 0.7.791 booted in A on the Nano. INA stopped at the I2C_STATUS precheck before the interrupt-mask write. See the [changelog](CHANGELOG.md).
+
+Version 0.7.790 booted in B. INA passed HIDREV but stopped before sensor packets; restoration remains incomplete. See the [changelog](CHANGELOG.md).
+
+Version 0.7.789 booted in A on the Nano. INA stopped on FUSE visibility before sensor access. See the [changelog](CHANGELOG.md).
+
+Version 0.7.788 booted in B on the Nano. INA stopped at APB verification before sensor access. See the [changelog](CHANGELOG.md).
+
+Version 0.7.787 booted in A on the Nano. INA stopped at the first input check; no channels were read. See the [changelog](CHANGELOG.md).
+
+Version 0.7.786 booted in B on the Nano. INA stopped at the SCL/SDA precheck before sensor access. See the [changelog](CHANGELOG.md).
+
+Version 0.7.785 booted in A on the Nano. INA stopped on the inherited I2CSLOW source before acquisition. See the [changelog](CHANGELOG.md).
+
+Version 0.7.784 booted on the Nano in B. INA stopped at I2CSLOW reset before channel acquisition. See the [changelog](CHANGELOG.md).
+
+Version 0.7.783 booted in A on the Nano. INA stopped at the inherited VI clock source before channel acquisition. See the [changelog](CHANGELOG.md).
+
+Version 0.7.782 booted on the Nano in B. INA stopped with VI I²C in reset before sensor access. See the [changelog](CHANGELOG.md).
+
+Version 0.7.781 booted on the Nano in A. INA stopped at the disabled VI I²C clock before any channel transfer. See the [changelog](CHANGELOG.md).
+
+Version 0.7.780 reports the first VI bus prerequisite failure through LAB STATUS. Nano testing stopped at the disabled I2CSLOW clock; channel acquisition remains unverified. See the [changelog](CHANGELOG.md).
+
+Version 0.7.779 adds read-only INA3221 console diagnostics. Real controller availability and channel mapping remain unverified; see the [changelog](CHANGELOG.md).
+
+The subsequent PC-only GPIO6 study for 0.7.779 leaves 0.7.778 unchanged. Separate or intermittent signals can escape sampling; electrical discharge and exclusive control remain unverified. See the [changelog](CHANGELOG.md).
+
 - Home Hub OS booted on the Jetson Nano A02 with an HDMI console, USB keyboard and local web dashboard.
 - Slot updates and LAB USB resume have been verified on the device.
 - Version 0.7.755 completed five Maxwell sessions in one boot and returned the 3,628 MiB shared pool after each test.
-- Version 0.7.765 strengthens power and calibration checks, tested only on the PC. The Nano remains on 0.7.764. See the [changelog](CHANGELOG.md) for details.
+- Version 0.7.778 booted on the Nano in B. The preventive check blocked GPU ON on PV4 PARKED. See the [changelog](CHANGELOG.md) for details.
 
 See the [changelog](CHANGELOG.md) for the history, detailed results and limits of individual tests.
 

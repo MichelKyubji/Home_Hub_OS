@@ -42,10 +42,42 @@ Il lavoro esplora alcuni componenti di base di un sistema operativo: gestione de
 
 ## Cosa è stato osservato
 
+La 0.7.793 si è avviata in A. INA ha osservato BUSY con modalità pacchetto attiva e si è fermato prima dell’accesso al sensore. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.792 si è avviata in B. INA ha osservato BUSY per tutta la finestra limitata prima dell’accesso al sensore. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.791 si è avviata sul Nano in A. INA si è fermato al controllo I2C_STATUS prima della scrittura della maschera interrupt. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.790 si è avviata in B. INA ha superato HIDREV ma si è fermato prima dei pacchetti al sensore, con ripristino incompleto. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.789 si è avviata sul Nano in A. INA si è fermato sulla visibilità FUSE prima dell’accesso al sensore. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.788 si è avviata sul Nano in B. INA si è fermato alla verifica APB prima dell’accesso al sensore. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.787 si è avviata sul Nano in A. INA si è fermato al primo controllo ingressi senza leggere canali. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.786 si è avviata sul Nano in B. INA si è fermato al controllo SCL/SDA prima dell’accesso al sensore. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.785 si è avviata sul Nano in A. INA si è fermato sulla sorgente I2CSLOW ereditata prima dell’acquisizione. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.784 si è avviata sul Nano in B. INA si è fermato sul reset I2CSLOW prima dell’acquisizione. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.783 si è avviata sul Nano in A. INA si è fermato sulla sorgente clock VI ereditata prima dell’acquisizione. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.782 si è avviata sul Nano in B. INA si è fermato con VI I²C in reset prima dell’accesso al sensore. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.781 si è avviata sul Nano in A. INA si è fermato al clock VI I²C disabilitato prima dei trasferimenti. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.780 riporta il primo prerequisito VI fallito tramite LAB STATUS. Sul Nano la prova si è fermata al clock I2CSLOW disabilitato; acquisizione dei canali ancora da verificare. Vedi il [changelog](CHANGELOG.it.md).
+
+La 0.7.779 aggiunge diagnostica INA3221 in sola lettura dalla console. Disponibilità reale del controller e corrispondenza dei canali restano da verificare. Vedi il [changelog](CHANGELOG.it.md).
+
+Lo studio successivo GPIO6 solo PC per la 0.7.779 lascia invariata la 0.7.778. Segnali separati o intermittenti possono sfuggire ai campioni; scarica elettrica e controllo esclusivo restano da verificare. Vedi il [changelog](CHANGELOG.it.md).
+
 - Home Hub OS si è avviato sul Jetson Nano A02 con console HDMI, tastiera USB e pannello web locale.
 - Gli aggiornamenti tra slot e la ripresa LAB USB sono stati verificati sul dispositivo.
 - La 0.7.755 ha completato cinque sessioni Maxwell nello stesso avvio e restituito il pool condiviso da 3.628 MiB dopo ogni prova.
-- La 0.7.765 rafforza i controlli di alimentazione e calibrazione, provati solo sul PC. Sul Nano resta la 0.7.764. Il [changelog](CHANGELOG.it.md) riporta i dettagli.
+- La 0.7.778 si è avviata sul Nano in B. Il controllo preventivo ha bloccato GPU ON per PV4 PARKED. Il [changelog](CHANGELOG.it.md) riporta i dettagli.
 
 Per la cronologia, i risultati dettagliati e i limiti delle singole prove consulta il [changelog](CHANGELOG.it.md).
 
